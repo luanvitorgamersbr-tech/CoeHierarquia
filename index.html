@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4º BPCHQ - COMANDOS E OPERAÇÕES ESPECIAIS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-title">
+                <img src="assets/logo.png" alt="Logo 4º BPCHQ" class="logo">
+                <h1>4º BPCHQ - COMANDOS E OPERAÇÕES ESPECIAIS</h1>
+            </div>
+            <button id="adminBtn" class="premium-btn" onclick="toggleAdmin()">Área Administrativa</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="adminPanel" class="hidden glass-panel">
+            <h2>Gestão de Efetivo</h2>
+            <form id="militarForm">
+                <input type="hidden" id="editId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" placeholder="Nome do Militar" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rf">RF (Registro Funcional)</label>
+                        <input type="text" id="rf" placeholder="ID / Registro Funcional" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patente">Patente</label>
+                        <select id="patente" required>
+                            <!-- Populado pelo JS -->
+                        </select>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" required>
+                            <option value="Ativo">Ativo</option>
+                            <option value="Inativo">Inativo</option>
+                            <option value="Expulso">Expulso</option>
+                            <option value="Suspenso">Suspenso</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn-save">Salvar Registro</button>
+                    <button type="button" onclick="cancelEdit()" id="cancelBtn" class="btn-cancel hidden">Cancelar
+                        Edição</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="table-container">
+            <div class="table-wrapper glass-panel">
+                <table id="militarTable">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>RF</th>
+                            <th>Patente</th>
+                            <th>Status</th>
+                            <th class="admin-only hidden">Ações Administrativas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Linhas geradas via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-motto">COM O SACRIFICIO DA PRÓPRIA VIDA</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
